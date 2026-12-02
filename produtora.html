@@ -7,11 +7,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Produtora | Dom Partner Growth</title>
-<meta name="description" content="Papin REC, a produtora da Dom: vídeos com direção de marca, +3 mil vídeos entregues e +40 milhões de visualizações.">
+<meta name="description" content="Papin REC, a produtora da Dom: vídeos com direção de marca, mais de 3 mil vídeos entregues no total e mais de 40 milhões de visualizações no último ano.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Produtora | Dom Partner Growth">
-<meta property="og:description" content="Papin REC, a produtora da Dom: vídeos com direção de marca, +3 mil vídeos entregues e +40 milhões de visualizações.">
-<meta property="og:image" content="logo-color.png">
+<meta property="og:description" content="Papin REC, a produtora da Dom: vídeos com direção de marca, mais de 3 mil vídeos entregues no total e mais de 40 milhões de visualizações no último ano.">
+<meta property="og:image" content="https://dompartnergrowth.com.br/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://dompartnergrowth.com.br/produtora.html">
+<meta property="og:site_name" content="Dom Partner Growth">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dompartnergrowth.com.br/og-image.jpg">
+<link rel="canonical" href="https://dompartnergrowth.com.br/produtora.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script>document.documentElement.classList.add("js");</script>
 <style>
 @font-face{font-family:"Manrope";font-weight:400;font-display:swap;src:url(manrope-400.woff2) format("woff2")}
@@ -413,7 +424,7 @@ html.js .rv.in{opacity:1;transform:none}
       <div class="hero-copy__intro"><p>Frente 03 &middot; Papin REC</p><p class="d">Produtora da Dom Partner Growth</p></div>
       <div class="hero-copy__focus">
         <p><b>+40M</b><span>visualizações no último ano</span></p>
-        <p><b>+3 mil</b><span>vídeos entregues</span></p>
+        <p><b>+3 mil</b><span>vídeos entregues no total</span></p>
         <p><b>2,2 mi</b><span>em um vídeo para construtoras</span></p>
       </div>
       <div class="hero-copy__action"><a class="btn btn-gold" href="contato.html">Agende um diagnóstico <span class="ar">&#8599;</span></a></div>
@@ -441,13 +452,13 @@ html.js .rv.in{opacity:1;transform:none}
     </div>
     <div class="hero-headline" aria-hidden="true">Papin REC. <span>Vídeo com direção de marca.</span></div>
     <div class="stats" aria-label="Resultados">
-      <article class="stat-card" data-value="3" data-pre="+" data-suf=" mil"><i></i><div class="stat-card__number"><strong>+0 mil</strong></div>
-        <div class="stat-card__copy"><b>Vídeos entregues</b><p>Em operação no coração de São Paulo.</p></div></article>
-      <article class="stat-card" data-value="40" data-pre="+" data-suf="M"><i></i><div class="stat-card__number"><strong>+0M</strong></div>
+      <article class="stat-card" data-value="3" data-pre="+" data-suf=" mil"><i></i><div class="stat-card__number"><strong>+3 mil</strong></div>
+        <div class="stat-card__copy"><b>Vídeos entregues no total</b><p>Em operação no coração de São Paulo.</p></div></article>
+      <article class="stat-card" data-value="40" data-pre="+" data-suf="M"><i></i><div class="stat-card__number"><strong>+40M</strong></div>
         <div class="stat-card__copy"><b>Visualizações no último ano</b><p>Alcance orgânico, em vários nichos.</p></div></article>
-      <article class="stat-card" data-value="2.2" data-dec="1" data-pre="" data-suf=" mi"><i></i><div class="stat-card__number"><strong>0,0 mi</strong></div>
+      <article class="stat-card" data-value="2.2" data-dec="1" data-pre="" data-suf=" mi"><i></i><div class="stat-card__number"><strong>2,2 mi</strong></div>
         <div class="stat-card__copy"><b>Visualizações em um vídeo</b><p>Para construtoras, com alcance orgânico.</p></div></article>
-      <article class="stat-card" data-value="850" data-pre="" data-suf=" mil"><i></i><div class="stat-card__number"><strong>0 mil</strong></div>
+      <article class="stat-card" data-value="850" data-pre="" data-suf=" mil"><i></i><div class="stat-card__number"><strong>850 mil</strong></div>
         <div class="stat-card__copy"><b>Visualizações em um vídeo</b><p>De variedades, gravado em uma loja de conveniência.</p></div></article>
     </div>
   </div>
@@ -487,7 +498,6 @@ html.js .rv.in{opacity:1;transform:none}
   <div class="wrap">
     <h2 class="t-title">Vamos descobrir o próximo passo da sua empresa.</h2>
     <a class="btn btn-gold" href="contato.html">Agende um diagnóstico <span class="ar">&#8599;</span></a>
-    <p class="alt">Ou chame no .</p>
   </div>
 </section>
 </main>
@@ -636,7 +646,7 @@ html.js .rv.in{opacity:1;transform:none}
       const dec = +(card.dataset.dec || 0);
       const v = +card.dataset.value * outC(seg(p, .80 + i * .02, .93));
       const n = dec ? v.toFixed(dec).replace(".", ",") : Math.round(v);
-      card.querySelector("strong").textContent = card.dataset.pre + n + card.dataset.suf;
+      if (p > 0) card.querySelector("strong").textContent = card.dataset.pre + n + card.dataset.suf; /* em p=0 o valor final do HTML fica, para quem não rola */
     });
   }
 
