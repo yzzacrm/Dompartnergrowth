@@ -399,13 +399,13 @@ html.js .rv.in{opacity:1;transform:none}
 }
 
 /* ebooks em carrossel, abaixo das consultorias */
-.ebx-sec{--ln:var(--line-d);position:relative;overflow:hidden;isolation:isolate;background:var(--ink);color:var(--cream);padding:clamp(72px,9vw,128px) 0 clamp(60px,7vw,104px)}
+.ebx-sec{--ln:var(--line-d);position:relative;overflow:hidden;overflow:clip;isolation:isolate;background:var(--ink);color:var(--cream);padding:clamp(72px,9vw,128px) 0 clamp(60px,7vw,104px)}
 .ebx-bg{position:absolute;inset:-25% -10%;z-index:-1;pointer-events:none}
 .ebx-bg i{position:absolute;inset:0;background-size:cover;background-position:center;filter:blur(72px) saturate(1.3);transform:scale(1.15);opacity:0;transition:opacity .9s ease}
 .ebx-bg i.on{opacity:.55}
 .ebx-sec::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--ink) 0%,rgba(5,15,10,.3) 24%,rgba(5,15,10,.3) 76%,var(--ink) 100%)}
 .ebx-stage{max-width:1080px;margin:0 auto}
-.ebx-view{overflow:hidden;padding:56px 0 64px;margin:-48px 0 -52px}
+.ebx-view{overflow:hidden;overflow:clip;padding:56px 0 64px;margin:-48px 0 -52px}
 .ebx-track{display:flex;transition:transform .6s var(--out);will-change:transform}
 .ebx-slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center}
 .ebx-cover{display:block;justify-self:center}
@@ -448,6 +448,53 @@ html.js .rv.in{opacity:1;transform:none}
 .ebx-dots.tabs button[aria-current="true"]{opacity:1}
 .ebx-dots.tabs button[aria-current="true"]::after{transform:scaleX(1)}
 @media(max-width:760px){.cs-body .btn{width:100%;justify-content:center}.ebx-dots.tabs button{padding:0 9px}.ebx-dots.tabs button::after{left:9px;right:9px}.ebx-nav{gap:8px}}
+
+/* passos em carrossel (por que comigo, como funciona) */
+.st-sec .t-title{margin-top:22px}
+.st-sec .ebx-stage{margin-top:clamp(36px,5vw,64px)}
+.st-slide{align-items:center}
+.st-n{justify-self:center;font:500 clamp(150px,20vw,280px)/.8 var(--sans);letter-spacing:-.07em;color:var(--gold-soft)}
+.st-body h3{margin-top:14px;font:600 clamp(32px,4.2vw,58px)/.95 var(--sans);letter-spacing:-.06em;text-transform:uppercase;overflow-wrap:anywhere}
+.st-body .t-label{color:var(--gold-soft)}
+.st-body p{margin-top:18px;max-width:40ch;font-size:clamp(17px,1.6vw,22px);line-height:1.45;opacity:.85}
+@media(prefers-reduced-motion:no-preference){.st-n{animation:ebxfloat 6s ease-in-out infinite}.st-slide:nth-child(even) .st-n{animation-delay:-3s}}
+.ebx-sec.lt{--ln:var(--line-l);background:var(--paper);color:var(--ink)}
+.ebx-sec.lt::after{display:none}
+.ebx-sec.lt .t-label,.ebx-sec.lt .st-body .t-label{color:var(--bronze)}
+.ebx-sec.lt .st-n{color:var(--bronze)}
+.ebx-sec.lt .ebx-nav>button{border-color:var(--line-l);background:transparent;color:var(--ink)}
+.ebx-sec.lt .ebx-dots button::before{background:var(--ink)}
+.ebx-sec.lt .ebx-dots button[aria-current="true"]::before{background:var(--bronze)}
+.ebx-sec.lt button:focus-visible,.ebx-sec.lt a:focus-visible{outline-color:var(--bronze)}
+@media(hover:hover) and (pointer:fine){.ebx-sec.lt .ebx-nav>button:hover{border-color:var(--bronze);color:var(--bronze)}}
+/* a sombra da capa vizinha nao vaza para o card ao lado */
+.ebx-slide{clip-path:inset(-80px 0 -80px 0)}
+/* celular: cada card inteiro cabe na tela */
+@media(max-width:760px){
+  .ebx-sec{padding:56px 0 44px}
+  .ebx-view{padding:28px 0 36px;margin:-20px 0 -24px}
+  .ebx-slide:not(.st-slide){grid-template-columns:116px minmax(0,1fr);grid-template-rows:auto auto;column-gap:16px;row-gap:0;align-items:start}
+  .ebx-slide:not(.st-slide) .ebx-txt{display:contents}
+  .ebx-slide:not(.st-slide) .ebx-cover{grid-column:1;grid-row:1/3;align-self:center}
+  .ebx-slide:not(.st-slide) .ebx-cover img{height:auto;width:116px}
+  .ebx-slide:not(.st-slide) .ebx-txt .t-label{grid-column:2;grid-row:1;align-self:end;margin:0}
+  .ebx-slide:not(.st-slide) .ebx-txt h2,.ebx-slide:not(.st-slide) .cs-h{grid-column:2;grid-row:2;align-self:start;margin-top:10px;font-size:clamp(25px,7.6vw,32px)}
+  .ebx-slide:not(.st-slide) .ebx-txt p,.ebx-slide:not(.st-slide) .ebx-act,.ebx-slide:not(.st-slide) .cs-dl,.ebx-slide:not(.st-slide) .cs-body .btn{grid-column:1/-1}
+  .ebx-txt p{margin-top:20px;font-size:15.5px;max-width:none}
+  .ebx-act{margin-top:20px;gap:10px}
+  .ebx-act small{display:none}
+  .cs-dl{margin-top:20px}
+  .cs-dl>div{padding:12px 0}
+  .cs-dl dt{font-size:10.5px}
+  .cs-dl dd{margin-top:6px;font-size:15px;line-height:1.38}
+  .cs-body .btn{margin-top:20px}
+  .cs-sec .ebx-stage{margin-top:30px}
+  .st-slide{grid-template-columns:1fr;gap:12px;justify-items:start}
+  .st-n{justify-self:start;font-size:104px}
+  .st-body h3{font-size:clamp(30px,9vw,38px)}
+  .st-body p{font-size:16.5px;margin-top:14px}
+  .st-sec .ebx-stage{margin-top:28px}
+}
 </style>
 </head>
 <body>
@@ -593,17 +640,95 @@ html.js .rv.in{opacity:1;transform:none}
       </div>
     </div>
   </div>
-</section><section class="sec" id="historia">
+</section><section class="ebx-sec st-sec" id="historia" data-interval="7000">
+  <div class="ebx-bg" data-bg aria-hidden="true"><i class="on" style="background:radial-gradient(60% 70% at 72% 38%,rgba(201,162,39,.85),transparent 70%),radial-gradient(50% 60% at 20% 80%,rgba(15,58,36,.9),transparent 70%)"></i><i style="background:radial-gradient(60% 70% at 25% 40%,rgba(15,58,36,1),transparent 70%),radial-gradient(50% 60% at 80% 75%,rgba(201,162,39,.7),transparent 70%)"></i><i style="background:radial-gradient(60% 70% at 70% 60%,rgba(140,90,23,.95),transparent 70%),radial-gradient(50% 60% at 20% 25%,rgba(15,58,36,.9),transparent 70%)"></i><i style="background:radial-gradient(60% 70% at 35% 65%,rgba(201,162,39,.8),transparent 70%),radial-gradient(50% 60% at 80% 25%,rgba(15,58,36,1),transparent 70%)"></i></div>
   <div class="wrap">
     <span class="t-label">Por que comigo</span>
     <h2 class="t-title">Cada passo virou<br>uma lição de negócio.</h2>
-    <div class="rows"><div class="row"><span class="n">01</span><h3>Cozinha</h3><p>Pizzaiolo, supervisor e dono de hamburgueria. Produto bom e entrega no prazo seguram o cliente melhor que anúncio.</p></div><div class="row"><span class="n">02</span><h3>Sociedades</h3><p>Disciplina e combinado entre sócios se resolvem antes de abrir a porta.</p></div><div class="row"><span class="n">03</span><h3>Vendas</h3><p>Corretor de imóveis. Venda de valor alto é processo, e o caixa não pode depender de comissão futura.</p></div><div class="row"><span class="n">04</span><h3>A Dom</h3><p>O marketing entrou por necessidade. Hoje a Dom, a Papin REC e a Yzza formam um ecossistema de três empresas.</p></div></div>
+    <div class="ebx-stage" role="region" aria-roledescription="carousel" aria-label="Por que comigo">
+      <div class="ebx-view">
+        <div class="ebx-track" data-track>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Passo 1 de 4: Cozinha">
+            <div class="st-n" aria-hidden="true">01</div>
+            <div class="st-body">
+              <span class="t-label">Passo 1 de 4</span>
+              <h3>Cozinha</h3>
+              <p>Pizzaiolo, supervisor e dono de hamburgueria. Produto bom e entrega no prazo seguram o cliente melhor que anúncio.</p>
+            </div>
+          </div>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Passo 2 de 4: Sociedades">
+            <div class="st-n" aria-hidden="true">02</div>
+            <div class="st-body">
+              <span class="t-label">Passo 2 de 4</span>
+              <h3>Sociedades</h3>
+              <p>Disciplina e combinado entre sócios se resolvem antes de abrir a porta.</p>
+            </div>
+          </div>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Passo 3 de 4: Vendas">
+            <div class="st-n" aria-hidden="true">03</div>
+            <div class="st-body">
+              <span class="t-label">Passo 3 de 4</span>
+              <h3>Vendas</h3>
+              <p>Corretor de imóveis. Venda de valor alto é processo, e o caixa não pode depender de comissão futura.</p>
+            </div>
+          </div>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Passo 4 de 4: A Dom">
+            <div class="st-n" aria-hidden="true">04</div>
+            <div class="st-body">
+              <span class="t-label">Passo 4 de 4</span>
+              <h3>A Dom</h3>
+              <p>O marketing entrou por necessidade. Hoje a Dom, a Papin REC e a Yzza formam um ecossistema de três empresas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ebx-nav">
+        <button data-prev type="button" aria-label="Passo anterior">&#8592;</button>
+        <div class="ebx-dots" data-dots><button type="button" aria-label="Ver o passo 1"></button><button type="button" aria-label="Ver o passo 2"></button><button type="button" aria-label="Ver o passo 3"></button><button type="button" aria-label="Ver o passo 4"></button></div>
+        <button data-next type="button" aria-label="Próximo passo">&#8594;</button>
+      </div>
+    </div>
   </div>
-</section><section class="sec light" id="como">
+</section><section class="ebx-sec st-sec lt" id="como" data-interval="7000">
   <div class="wrap">
     <span class="t-label">Como funciona</span>
     <h2 class="t-title">Da primeira conversa<br>à rotina mensal.</h2>
-    <ol class="steps" style="--n:3"><li><h3>Conversa inicial</h3><p>Você me conta o momento do negócio e escolhemos a consultoria certa.</p></li><li><h3>Plano combinado</h3><p>Definimos o que fazer, em que ordem e com quais prazos.</p></li><li><h3>Acompanhamento mensal</h3><p>Eu acompanho de perto, até virar rotina do seu time.</p></li></ol><div class="res-foot" style="margin-top:44px"><a class="btn btn-dark" href="contato.html">Quero uma consultoria <span class="ar">&#8599;</span></a></div>
+    <div class="ebx-stage" role="region" aria-roledescription="carousel" aria-label="Como funciona">
+      <div class="ebx-view">
+        <div class="ebx-track" data-track>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Etapa 1 de 3: Conversa inicial">
+            <div class="st-n" aria-hidden="true">1</div>
+            <div class="st-body">
+              <span class="t-label">Etapa 1 de 3</span>
+              <h3>Conversa inicial</h3>
+              <p>Você me conta o momento do negócio e escolhemos a consultoria certa.</p>
+            </div>
+          </div>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Etapa 2 de 3: Plano combinado">
+            <div class="st-n" aria-hidden="true">2</div>
+            <div class="st-body">
+              <span class="t-label">Etapa 2 de 3</span>
+              <h3>Plano combinado</h3>
+              <p>Definimos o que fazer, em que ordem e com quais prazos.</p>
+            </div>
+          </div>
+          <div class="ebx-slide st-slide" role="group" aria-roledescription="slide" aria-label="Etapa 3 de 3: Acompanhamento mensal">
+            <div class="st-n" aria-hidden="true">3</div>
+            <div class="st-body">
+              <span class="t-label">Etapa 3 de 3</span>
+              <h3>Acompanhamento mensal</h3>
+              <p>Eu acompanho de perto, até virar rotina do seu time.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ebx-nav">
+        <button data-prev type="button" aria-label="Etapa anterior">&#8592;</button>
+        <div class="ebx-dots" data-dots><button type="button" aria-label="Ver a etapa 1"></button><button type="button" aria-label="Ver a etapa 2"></button><button type="button" aria-label="Ver a etapa 3"></button></div>
+        <button data-next type="button" aria-label="Próximo etapa">&#8594;</button>
+      </div>
+    </div>
+    <div class="res-foot" style="margin-top:44px"><a class="btn btn-dark" href="contato.html">Quero uma consultoria <span class="ar">&#8599;</span></a></div>
   </div>
 </section></div>
 <section class="close" id="fim">
